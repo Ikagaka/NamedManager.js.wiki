@@ -2,6 +2,7 @@
 
 次のライブラリに依存しています。
 
++ [Zepto](http://zeptojs.com/ )
 + [Shell.js](https://github.com/Ikagaka/Shell.js/ )
 + [Balloon.js](https://github.com/Ikagaka/Balloon.js/ )
 
