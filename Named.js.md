@@ -23,3 +23,17 @@
 <script src="./Scope.js"></script>
 <script src="./Named.js"></script>
 ```
+
+## Usage
+```js
+var named = new Named(shell, balloon);
+$(named.element).appendTo("body");
+named.scope(0); // \0
+named.scope().surface(0); // \s[0]
+named.scope().blimp(0); // \b[0]
+named.scope().blimp().clear(); // \c
+named.scope().blimp().talk("Hallo world"); // Hallo world (play animation timing is "talk")
+named.scope().blimp().br(); // \n
+named.scope().surface().YenE(); // \e (play animation timing is "yen-e")
+```
+
