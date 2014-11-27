@@ -26,6 +26,7 @@ Named.jsはSakuraScriptのうち描画に関するコマンドを扱うための
 <script src="./Named.js"></script>
 ```
 
+
 ## Usage
 
 ```js
@@ -115,23 +116,23 @@ ScopeのDOM要素を確保します。
 バルーンに文字を追加します。
 
 #### BlimpObject.br(): void
-\n
+\\n
 
 #### BlimpObject.clear(): void
-\c
+\\c
 
 #### BlimpObject.choice( label: string, choiceId: string ): void
 \q[label, choiceId]
 
 #### BlimpObject.anchorBegin( anchorId: string ): void
-\_a[anchorId]
+\\_a[anchorId]
 
 #### BlimpObject.anchorEnd(): void
-\_a
+\\_a
 
 ### named#openInputBox( InputId: string, placeholder: string ): void
-\![open,inputbox,InputId,wait,placeholder]
+\\![open,inputbox,InputId,wait,placeholder]
 
 ### named#openCommunicateBox(): void
-\![open,communicatebox]
+\\![open,communicatebox]
 
