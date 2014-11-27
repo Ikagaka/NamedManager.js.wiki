@@ -1,6 +1,7 @@
 # Named.js
 
-Named.jsはSakuraScriptのうち描画に関するコマンドを扱うためのライブラリです。
+Named.jsはSakuraScriptのうちDOMへのキャラクターの描画に関するコマンドを扱うためのライブラリです。
+また、ドラッグ＆ドロップやスコープ間の重なりも管理します。
 
 次のライブラリに依存しています。
 
@@ -51,10 +52,10 @@ named.scope().blimp().anchorEnd();
 named.scope().blimp().talk("!");
 named.scope().blimp().br();
 named.scope(1);
+...
 ```
 
-この例はウエイトを管理をしていないので一瞬で表示されます。
-
+この例はwaitを管理をしていないので一瞬で表示されます。
 
 
 ## new Named#(shell: ShellObject, balloon: BalloonObject): NamedObject
@@ -97,6 +98,19 @@ Promise.all([
 
 
 ### NamedObject.element: HTMLElement
+
+```jade
+div.named
+  div.scope
+    style(scoped)
+    div.surface
+      canvas.surfaceCanvas
+    div.blimp
+      canvas.blimpCanvas
+      div.blimpText
+  div.scope
+  ...
+```
 
 
 ## Named#scope( scopeId: number? ): ScopeObject
