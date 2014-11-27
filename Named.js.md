@@ -1,5 +1,7 @@
 # Named.js
 
+Named.jsはSakuraScriptのうち描画に関するコマンドを扱うためのライブラリです。
+
 次のライブラリに依存しています。
 
 + [Zepto](http://zeptojs.com/ )
@@ -14,7 +16,7 @@
 <script src="./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/Nar.js"></script>
 <script src="./node_modules/ikagaka.shell.js/node_modules/surfaces_txt2yaml/lib/surfaces_txt2yaml.js"></script>
 <script src="./node_modules/ikagaka.shell.js/node_modules/underscore/underscore-min.js"></script>
-<script src="./node_modules/ikagaka.shell.js/node_modules/zepto/zepto.min.js"></script>
+<script src="./node_modules/zepto/zepto.min.js"></script>
 <script src="./node_modules/ikagaka.shell.js/SurfaceUtil.js"></script>
 <script src="./node_modules/ikagaka.shell.js/Surface.js"></script>
 <script src="./node_modules/ikagaka.shell.js/Shell.js"></script>
@@ -25,15 +27,111 @@
 ```
 
 ## Usage
+
 ```js
-var named = new Named(shell, balloon);
-$(named.element).appendTo("body");
-named.scope(0); // \0
-named.scope().surface(0); // \s[0]
-named.scope().blimp(0); // \b[0]
-named.scope().blimp().clear(); // \c
-named.scope().blimp().talk("Hallo world"); // Hallo world (play animation timing is "talk")
-named.scope().blimp().br(); // \n
-named.scope().surface().YenE(); // \e (play animation timing is "yen-e")
+named.scope(0);
+named.scope().surface(0);
+named.scope(1);
+named.scope().surface(10);
+named.scope(0);
+named.scope().blimp(0).talk("H");
+named.scope().blimp(0).talk("e");
+named.scope().blimp(0).talk("l");
+named.scope().blimp(0).talk("l");
+named.scope().blimp(0).talk("o");
+named.scope().blimp(0).talk(" ");
+named.scope().blimp().anchorBegin("WorldAnchor");
+named.scope().blimp().talk("W");
+named.scope().blimp().talk("o");
+named.scope().blimp().talk("r");
+named.scope().blimp().talk("l");
+named.scope().blimp().talk("d");
+named.scope().blimp().anchorEnd();
+named.scope().blimp().talk("!");
+named.scope().blimp().br();
+named.scope(1);
 ```
+
+この例はウエイトを管理をしていないので一瞬で表示されます。
+
+
+
+## new Named#(shell: ShellObject, balloon: BalloonObject): NamedObject
+
+コンストラクタです。ゴーストの起動に必要なDOMを構築します。
+
+```js
+Promise.all([
+  new Promise(function(resolve, reject){
+    var nar = new Nar();
+    nar.loadFromURL("./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/vender/mobilemaster.nar", function(err){
+      if(!!err) return reject(err);
+      var shell = new Shell(nar.getDirectory(/shell\/master\//));
+      shell.load(function(err){
+        if(!!err) return reject(err);
+        resolve(shell);
+      });
+    });
+  }),
+  new Promise(function(resolve, reject){
+    var nar = new Nar();
+    nar.loadFromURL("./node_modules/ikagaka.balloon.js/vender/origin.nar", function(err){
+      if(!!err) return reject(err);
+      var balloon = new Balloon(nar.directory);
+      balloon.load(function(err){
+        if(!!err) return reject(err);
+        resolve(balloon);
+      });
+    });
+  })
+]).then(function(tmp){
+  var shell = tmp[0];
+  var balloon = tmp[1];
+
+  var named = new Named(shell, balloon);
+
+  $(named.element).appendTo("body")
+}).catch(function(err){ console.error(err.stack) });
+```
+
+
+### NamedObject.element: HTMLElement
+
+
+## Named#scope( scopeId: number? ): ScopeObject
+
+ScopeのDOM要素を確保します。
+
+
+### ScopeObject.surface( surfaceId: string? ): SurfaceObject
+
+サーフェスをチェンジし、描画します。
+
+
+### ScopeObject.blimp( blimpId: number? ): BlimpObject
+
+
+#### BlimpObject.talk( char: string ): void
+バルーンに文字を追加します。
+
+#### BlimpObject.br(): void
+\n
+
+#### BlimpObject.clear(): void
+\c
+
+#### BlimpObject.choice( label: string, choiceId: string ): void
+\q[label, choiceId]
+
+#### BlimpObject.anchorBegin( anchorId: string ): void
+\_a[anchorId]
+
+#### BlimpObject.anchorEnd(): void
+\_a
+
+### named#openInputBox( InputId: string, placeholder: string ): void
+\![open,inputbox,InputId,wait,placeholder]
+
+### named#openCommunicateBox(): void
+\![open,communicatebox]
 
