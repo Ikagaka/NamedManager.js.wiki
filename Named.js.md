@@ -99,6 +99,8 @@ Promise.all([
 
 ### NamedObject.element: HTMLElement
 
+div.namedへの参照です。
+
 ```jade
 div.named
   div.scope
