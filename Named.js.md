@@ -11,9 +11,9 @@ Named.jsはSakuraScriptのうちDOMへのキャラクターの描画に関する
 
 ```html
 <script src="./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/node_modules/encoding-japanese/encoding.js"></script>
-<script src="./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/vender/jszip.min.js"></script>
-<script src="./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/vender/XHRProxy.min.js"></script>
-<script src="./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/vender/WMDescript.js"></script>
+<script src="./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/vendor/jszip.min.js"></script>
+<script src="./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/vendor/XHRProxy.min.js"></script>
+<script src="./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/vendor/WMDescript.js"></script>
 <script src="./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/Nar.js"></script>
 <script src="./node_modules/ikagaka.shell.js/node_modules/surfaces_txt2yaml/lib/surfaces_txt2yaml.js"></script>
 <script src="./node_modules/ikagaka.shell.js/node_modules/underscore/underscore-min.js"></script>
@@ -25,12 +25,16 @@ Named.jsはSakuraScriptのうちDOMへのキャラクターの描画に関する
 <script src="./node_modules/ikagaka.balloon.js/Balloon.js"></script>
 <script src="./Scope.js"></script>
 <script src="./Named.js"></script>
+<script src="./NamedManager.js"></script>
 ```
 
 
 ## Usage
 
 ```js
+var nmgr = new NamedManager();
+var nid = nmgr.materialize(shell, balloon);
+var named = nmgr.named(nid);
 named.scope(0);
 named.scope().surface(0);
 named.scope(1);
@@ -66,8 +70,8 @@ named.scope(1);
 ```js
 Promise.all([
   new Promise(function(resolve, reject){
-    var nar = new Nar();
-    nar.loadFromURL("./node_modules/ikagaka.shell.js/node_modules/ikagaka.nar.js/vender/mobilemaster.nar", function(err){
+    var loader = new Nar.Load();
+    loader.loadFromURL("./mobilemaster.nar", function(err, nar){
       if(!!err) return reject(err);
       var shell = new Shell(nar.getDirectory(/shell\/master\//));
       shell.load(function(err){
@@ -77,8 +81,8 @@ Promise.all([
     });
   }),
   new Promise(function(resolve, reject){
-    var nar = new Nar();
-    nar.loadFromURL("./node_modules/ikagaka.balloon.js/vender/origin.nar", function(err){
+    var loader = new Nar.Load();
+    loader.loadFromURL("./node_modules/ikagaka.balloon.js/vender/origin.nar", function(err){
       if(!!err) return reject(err);
       var balloon = new Balloon(nar.directory);
       balloon.load(function(err){
@@ -90,8 +94,9 @@ Promise.all([
 ]).then(function(tmp){
   var shell = tmp[0];
   var balloon = tmp[1];
-
-  var named = new Named(shell, balloon);
+  var nmgr = new NamedManager();
+  var nid = nmgr.materialize(shell, balloon);
+  var named = nmgr.named(nid);
 
   $(named.element).appendTo("body")
 }).catch(function(err){ console.error(err.stack) });
@@ -122,12 +127,10 @@ ScopeのDOM要素を確保します。
 
 
 ### ScopeObject.surface( surfaceId: string? ): SurfaceObject
-
-サーフェスをチェンジし、描画します。
-
+\\s[n]
 
 ### ScopeObject.blimp( blimpId: number? ): BlimpObject
-
+\\b[n]
 
 #### BlimpObject.talk( char: string ): void
 バルーンに文字を追加します。
