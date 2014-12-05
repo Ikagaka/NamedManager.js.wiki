@@ -163,7 +163,6 @@ DOMにNamedDOMをインサートします。
 
 ScopeのDOM要素を確保します。
 
-
 ### ScopeObject.surface( surfaceId: string? ): SurfaceObject
 \\s[n]
 
@@ -188,9 +187,24 @@ ScopeのDOM要素を確保します。
 #### BlimpObject.anchorEnd(): void
 \\_a
 
-### named#openInputBox( InputId: string, placeholder: string ): void
+## named#openInputBox( InputId: string, placeholder: string ): void
 \\![open,inputbox,InputId,wait,placeholder]
 
-### named#openCommunicateBox(): void
+## named#openCommunicateBox(): void
 \\![open,communicatebox]
 
+## Named#on(eventType:string, eventObject:Object): void
+|  eventType | eventObject |
+|:----------:|:-----------:|
+| mousedown  |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| mousemove  |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| mouseup    |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| mouseclick |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| mousedblclick |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| balloonclick |type: string
+| balloondblclick |type: string
+| anchorselect |type: string,<br> id: string
+| anchorselectex |type: string,<br> id: string,<br> text: string,<br> args:string[]
+| choiceselectex |type: string,<br> id: string,<br> text: string,<br> args:string[]
+| choiceselect |type: string,<br> id: string
+| raise      |type: string,<br> id: string,<br> args:string[]
