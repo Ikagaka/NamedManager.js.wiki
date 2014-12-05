@@ -187,6 +187,9 @@ ScopeのDOM要素を確保します。
 #### BlimpObject.anchorEnd(): void
 \\_a
 
+#### BlimpObject.showWait(): void
+\\x用マーカーを表示
+
 ## named#openInputBox( InputId: string, placeholder: string ): void
 \\![open,inputbox,InputId,wait,placeholder]
 
