@@ -190,10 +190,10 @@ ScopeのDOM要素を確保します。
 #### BlimpObject.showWait(): void
 \\x用マーカーを表示
 
-## named#openInputBox( InputId: string, placeholder: string ): void
+## Named#openInputBox( InputId: string, placeholder: string ): void
 \\![open,inputbox,InputId,wait,placeholder]
 
-## named#openCommunicateBox(): void
+## Named#openCommunicateBox(): void
 \\![open,communicatebox]
 
 ## Named#on(eventType:string, eventObject:Object): void
