@@ -120,7 +120,7 @@ div.named
   ...
 ```
 
-## Named#load(): Promise<Named>
+## Named#load(): Promise\<Named\>
 
 DOMにNamedDOMをインサートします。
 
