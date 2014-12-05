@@ -120,6 +120,9 @@ div.named
   ...
 ```
 
+## Named#load(): Promise<Named>
+
+DOMにNamedDOMをインサートします。
 
 ## Named#scope( scopeId: number? ): ScopeObject
 
