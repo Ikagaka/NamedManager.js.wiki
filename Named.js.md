@@ -27,7 +27,13 @@ Named.jsはSakuraScriptのうちDOMへのキャラクターの描画に関する
 <script src="./Named.js"></script>
 <script src="./NamedManager.js"></script>
 ```
+## NamedManager.js と Named.js
 
+Namedクラスはゴースト１体分のDOMを構築し、重なりなどの管理します。しかしながら、Namedクラスだけではゴーストの複数起動ときにゴースト間での重なり管理ができませんでした。
+
+そこで、NamedManagerクラスが2.xから導入されました。
+
+NamedManagerクラスは複数のゴーストの重なりなどを管理します。
 
 ## Usage
 
@@ -62,7 +68,36 @@ named.scope(1);
 
 この例はwaitを管理をしていないので一瞬で表示されます。
 
+# NamedManager
+## new NamedManager(): NamedManagerObject
 
+### NamedManagerObject.element
+```jade
+div.namedMgr
+  div.named
+    div.scope
+      style(scoped)
+      div.surface
+        canvas.surfaceCanvas
+      div.blimp
+        canvas.blimpCanvas
+        div.blimpText
+    div.scope
+    ...
+  div.named
+  ...
+```
+
+## NamedManager#destructor(): void
+
+## NamedManager#materialize(shell:Shell, balloon:Balloon): number
+
+## NamedManager#named(namedId: number): Named
+
+## NamedManager#vanish(namedId: number): void
+
+
+# Named
 ## new Named#(shell: ShellObject, balloon: BalloonObject): NamedObject
 
 コンストラクタです。ゴーストの起動に必要なDOMを構築します。
