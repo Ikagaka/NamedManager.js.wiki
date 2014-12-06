@@ -208,4 +208,5 @@ ScopeのDOM要素を確保します。
 | balloondblclick |type: string
 | anchorselect |type: string,<br> id: string,<br> text: string,<br> args:string[]
 | choiceselect |type: string,<br> id: string,<br> text: string,<br> args:string[]
-| raise      |type: string,<br> id: string,<br> args:string[]
+| userinput    |type: string,<br> id: string,<br> content:string|null
+| communicate  |type: string,<br> sender: string,<br> content:string|null
