@@ -206,8 +206,6 @@ ScopeのDOM要素を確保します。
 | mousedblclick |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
 | balloonclick |type: string
 | balloondblclick |type: string
-| anchorselect |type: string,<br> id: string
-| anchorselectex |type: string,<br> id: string,<br> text: string,<br> args:string[]
-| choiceselectex |type: string,<br> id: string,<br> text: string,<br> args:string[]
-| choiceselect |type: string,<br> id: string
+| anchorselect |type: string,<br> id: string,<br> text: string,<br> args:string[]
+| choiceselect |type: string,<br> id: string,<br> text: string,<br> args:string[]
 | raise      |type: string,<br> id: string,<br> args:string[]
