@@ -172,23 +172,40 @@ ScopeのDOM要素を確保します。
 #### BlimpObject.talk( char: string ): void
 バルーンに文字を追加します。
 
-#### BlimpObject.br(): void
+#### BlimpObject.br( ratio: number? ): void
 \\n
+\\n\[half] (ratio = 0.5)
+\\n[]
 
 #### BlimpObject.clear(): void
 \\c
 
-#### BlimpObject.choice( label: string, choiceId: string ): void
-\q[label, choiceId]
+#### BlimpObject.choice( label: string, choiceId: string, args: string... ): void
+\\q[label, choiceId]
+\\q[label, choiceId, ...]
 
-#### BlimpObject.anchorBegin( anchorId: string ): void
+#### BlimpObject.choiceBegin( choiceId: string, args: string... ): void
+\\__q[choiceId]
+\\__q[choiceId,...]
+
+#### BlimpObject.choiceEnd(): void
+\\__q
+
+#### BlimpObject.anchorBegin( anchorId: string, args: string... ): void
 \\_a[anchorId]
+\\_a[anchorId,...]
 
 #### BlimpObject.anchorEnd(): void
 \\_a
 
+#### BlimpObject.marker(): void
+\\!\[*]
+
 #### BlimpObject.showWait(): void
 \\x用マーカーを表示
+
+#### BlimpObject.location( x: number?, y: number? ): void
+\\_l[x,y]
 
 ## Named#openInputBox( InputId: string, placeholder: string ): void
 \\![open,inputbox,InputId,wait,placeholder]
