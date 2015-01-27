@@ -56,6 +56,13 @@ Ikagaka Named API は、 Ikagaka 仕様のうち、シェルとバルーンの�
 Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST in the SHELL」つまりGhostとShellを合わせた、現在ゴーストと呼ばれている概念のことです。本来ゴーストそのものを指す Named という名前はシェル描画系 API の名前としては不適切ですが、この名前は[如何か開発の歴史的経緯](http://www5f.biglobe.ne.jp/~nobml/sakura/ikaga1.html)に基づきます。より適切な名前がありましたら、下記の議論スレッドに提案してください。
 
 
+## Named.js と Ikagaka Named API
+
+Webゴースト描画系の実験的な実装である [Named.js](https://github.com/Ikagaka/Named.js/wiki/Named.js) を標準化したのがこの Ikagaka Named API です。
+
+今後、 Named.js は Ikagaka Named API 1.0 仕様に基づき実装されていく予定です。
+
+
 # Ikagaka Named API 1.0 (Working Draft)
 
 2015-01-28 時点の仕様草案です。
