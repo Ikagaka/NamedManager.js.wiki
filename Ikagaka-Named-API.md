@@ -205,6 +205,7 @@ declare class Shell {
   // 非同期の読み込み処理等はこの機会に全て済ませるようにしてください。
 
   unload(): Promise<Shell>;
+  // アンロード処理を行ってください。具体的には、メモリの解放などです。
 
   attatchSurface( element: HTMLElement, scopeId: number, surfaceId: number|string ): SurfaceObject;
   // element には `div#namedMgr > div.named > div.scope > div.surface` が渡されます。
@@ -268,8 +269,7 @@ interface BlimpObject {
   choiceEnd(): void;
   anchorBegin( anchorId: string, ...args: string[] ): void;
   anchorEnd(): void;
-  location( x: number ): void;
-  location( x: number, y: number ): void;
+  location( x: number, y?: number ): void;
   marker(): void;
   showWait(): void;
 }
