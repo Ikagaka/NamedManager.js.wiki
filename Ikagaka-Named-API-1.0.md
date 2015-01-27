@@ -4,9 +4,7 @@ Ikagaka Named API は SakuraScript のうち、 シェル描画に関係する�
 Ikagaka Named API はベースウェアとシェル描画エンジンを分離し、疎結合にします。
 これにより、従来のPNGシェルだけでなく、SVGシェルやMMDシェルなどを実装しやすくなります。
 
-# Named API 1.0 と SakuraScript の対応表
-
-一部です。
+# 主な Named API と SakuraScript の対応表
 
 | SakuraScript | Named API |
 |----|----|
