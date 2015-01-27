@@ -23,18 +23,18 @@ Ikagaka Named API はベースウェアとシェル描画エンジンを分離�
 TypeScriptの型定義記法を利用しています。
 
 ## Named
-### NamedObject
 ```typescript
-interface NamedObject {
+declare class Named {
+  constructor( shell: Shell, balloon: Balloon );
+  load(): Promise<Named>;
   destructor(): void;
-  scope(scopeId?: number): ScopeObject;
-  openInputBox(inputId: string, placeHolder?: string): void;
-  openCommunicateBox(placeHolder?: string): void;
+  scope( scopeId?: number ): ScopeObject;
+  openInputBox( inputId: string, placeHolder?: string ): void;
+  openCommunicateBox( placeHolder?: string ): void;
 }
 ```
 
 ## Scope
-### ScopeObject
 ```typescript
 interface ScopeObject {
   surface( surfaceId?: number ): SurfaceObject;
