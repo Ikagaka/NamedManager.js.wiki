@@ -5,7 +5,7 @@ Ikagaka Named API は WebBrowser ([DOM level 4](http://www.w3.org/TR/dom/), [ES6
 Ikagaka Named API は SakuraScript のうち、 シェル描画に関係するものを取り出し API 化したものです。
 
 Ikagaka Named API はベースウェアとシェル描画エンジンを分離し、疎結合にします。
-ベースウェアとシェル描画エンジンを分離するで、従来のPNGシェルだけでなく、SVG シェルや 3D シェル、ロボットシェル、合成音声バルーンなどを作りやすくなります。
+これにより、従来のPNGシェルだけでなく、SVG シェルや 3D シェル、ロボットシェル、合成音声バルーンなどが作りやすくなります。
 
 Ikagaka Named API は WebBrowser を動作環境とすることで移植性を高めています。Webブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)、[Apache Cordova](http://cordova.apache.org/)などを使うことにより、デスクトップ、タブレット、スマートフォンなどのあらゆる GUI 環境で動作させることができます。
 
