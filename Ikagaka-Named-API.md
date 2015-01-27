@@ -276,12 +276,11 @@ interface BlimpObject {
 
 | SakuraScript | Ikagaka Named API 1.0 |
 |----|----|
-| \p[] | Named#scope(0):ScopeObject |
-| \s[] | Named#scope().surface( surfaceId: number|string ):SurfaceObject |
-| \i[] | Named#scope().surface().play( animationId: number ): void |
-| \b[] | Named#scope().blimp( blimpId?: number ):BlimpObject |
-| talk | Named#scope().blimp().talk( talk: string ):void |
-| \n | Named#scope().blimp().br():void |
-| \c | Named#scope().blimp().clear():void |
-| \q[label, choiceId, ...] | Named#scope().blimp().choice( label, choiceId, ... ):void |
-
+| \p[] | Named#scope()
+| \s[] | Named#scope().surface()
+| \i[] | Named#scope().surface().play()
+| \b[] | Named#scope().blimp()
+| talk | Named#scope().blimp().talk()
+| \n | Named#scope().blimp().br()
+| \c | Named#scope().blimp().clear()
+| \q[] | Named#scope().blimp().choice()
