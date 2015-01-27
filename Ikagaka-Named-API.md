@@ -65,7 +65,7 @@ nmdmgr.named(hwnd).load()
 .then(wait(80, (named)=> named.scope().blimp().talk("l") ))
 .then(wait(80, (named)=> named.scope().blimp().talk("d") ))
 .then(wait(80, (named)=> named.scope().blimp().talk("!") ))
-.then(wait(0, (named)=> named.scope().surface().yenE("!") ));
+.then(wait(0, (named)=> named.scopeAll().surface().yenE() ));
 ```
 
 仕様の記述にはTypeScriptの型定義記法を利用しています。
@@ -90,6 +90,7 @@ interface NamedObject {
   load(): Promise<NamedObject>;
   destructor(): void;
   scope( scopeId?: number ): ScopeObject;
+  scopeAll(): ScopeObject;
   openInputBox( inputId: string, placeHolder?: string ): void;
   openCommunicateBox( placeHolder?: string ): void;
 }
