@@ -15,6 +15,9 @@ Ikagaka Named API は以下のように利用できる API を実現します。
 var nmdmgr = new NamedManagrer();
 var shell = new Shell(balloonDir);
 var balloon = new Balloon(shellDir);
+// Ikagaka Named API 仕様を満たした Shell と Balloon 描画エンジンを利用します。
+// 一般的には、伺か互換仕様の PNG サーフェスを利用した描画エンジンが利用されます。
+
 var hwnd = nmdmgr.materialize(shell, balloon);
 var wait = (ms, fn)=> (named)=>
   new Promise((resolve)=>
