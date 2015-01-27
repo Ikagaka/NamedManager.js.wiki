@@ -43,7 +43,7 @@ declare class NamedManager {
 }
 ```
 
-## NamedObject
+### NamedObject
 ```typescript
 interface NamedObject {
   load(): Promise<NamedObject>;
@@ -54,7 +54,7 @@ interface NamedObject {
 }
 ```
 
-## ScopeObject
+#### ScopeObject
 ```typescript
 interface ScopeObject {
   surface( surfaceId?: number ): SurfaceObject;
@@ -62,7 +62,20 @@ interface ScopeObject {
 }
 ```
 
-## SurfaceObject
+## Shell
+
+Shellは各シェルライブラリが満たすべきAPI仕様です。
+このAPI仕様を満たしていればIkagaka Named APIのシェル描画エンジンとして動作させることができます。
+
+```typescript
+declare class Shell {
+  constructor( directory: { [filepath: string]: ArrayBuffer; } ): Shell;
+  load(): Promise<Shell>;
+  attatchSurface(element: HTMLElement, scopeId: number, surfaceId: number|string ): SurfaceObject;
+}
+```
+
+### SurfaceObject
 ```typescript
 interface SurfaceObject {
   talk(): void;
@@ -74,7 +87,25 @@ interface SurfaceObject {
 }
 ```
 
-## BlimpObject
+## Balloon
+
+Balloonクラスはバルーンシェルライブラリが満たすべきAPI仕様です。
+このAPI仕様を満たしていればIkagaka Named APIのシェル描画エンジンとして動作させることができます。
+
+```typescript
+declare class Balloon {
+  constructor( directory: { [filepath: string]: ArrayBuffer; } ): Balloon;
+  load(): Promise<Balloon>;
+  attatchBlimp(element: HTMLElement, scopeId: number, balloonSurfaceId: number ): BlimpObject;
+}
+```
+
+### BlimpObject
+
+一般的にバルーンサーフェスと呼ばれるものです。
+BalloonSurfaceでは長くSurfaceと紛らわしいのでblimpという名前にしました。
+異論は認めます。
+
 ```typescript
 interface BlimpObject {
   talk(text: string): void;
@@ -91,22 +122,3 @@ interface BlimpObject {
   showWait(): void;
 }
 ```
-
-## Shell
-```typescript
-declare class Shell {
-  constructor( directory: { [filepath: string]: ArrayBuffer; } ): Shell;
-  load(): Promise<Shell>;
-  attatchSurface(canvas: HTMLCanvasElement, scopeId: number, surfaceId: number|string ): SurfaceObject;
-}
-```
-
-## Balloon
-```typescript
-declare class Balloon {
-  constructor( directory: { [filepath: string]: ArrayBuffer; } ): Balloon;
-  load(): Promise<Balloon>;
-  attatchBlimp(element: HTMLElement, scopeId: number, balloonSurfaceId: number ): BlimpObject;
-}
-```
-
