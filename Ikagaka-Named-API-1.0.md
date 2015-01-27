@@ -22,11 +22,21 @@ Ikagaka Named API はベースウェアとシェル描画エンジンを分離�
 
 TypeScriptの型定義記法を利用しています。
 
-## Named
+## NamedManager
 ```typescript
-declare class Named {
-  constructor( shell: Shell, balloon: Balloon );
-  load(): Promise<Named>;
+declare class NamedManager {
+  constructor();
+  destructor(): void;
+  materialize( shell: Shell, balloon: Balloon ): number;
+  vanish( namedId: number ): void;
+  named( namedId: number ): NamedObject;
+}
+```
+
+## NamedObject
+```typescript
+interface NamedObject {
+  load(): Promise<NamedObject>;
   destructor(): void;
   scope( scopeId?: number ): ScopeObject;
   openInputBox( inputId: string, placeHolder?: string ): void;
@@ -42,24 +52,21 @@ interface ScopeObject {
 }
 ```
 
-## Surface
-### SurfaceObject
+## SurfaceObject
 ```typescript
 interface SurfaceObject {
-  destructor(): void;
   talk(): void;
   yenE(): void;
   play( animationId: number, callback?: () => void ): void;
   stop( animationId: number ): void;
   bind( animationId: number ): void;
-  unbind(animationId: number ): void;
+  unbind( animationId: number ): void;
 }
 ```
 
 ## BlimpObject
 ```typescript
 interface BlimpObject {
-  destructor(): void;
   talk(text: string): void;
   br( ratio?: number ): void;
   clear(): void;
