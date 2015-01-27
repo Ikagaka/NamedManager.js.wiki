@@ -157,6 +157,21 @@ interface NamedObject {
 }
 ```
 
+|  eventType | eventObject |
+|:----------:|:-----------:|
+| mousedown  |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| mousemove  |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| mouseup    |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| mouseclick |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| mousedblclick |button: number,<br> offsetX: number,<br> offsetY: number,<br> region: string,<br> scope: number,<br> type: string,<br> wheel: number
+| balloonclick |type: string
+| balloondblclick |type: string
+| anchorselect |type: string,<br> id: string,<br> text: string,<br> args:string[]
+| choiceselect |type: string,<br> id: string,<br> text: string,<br> args:string[]
+| userinput    |type: string,<br> id: string,<br> content:string\|null
+| communicateinput |type: string,<br> sender: string,<br> content:string\|null
+
+
 #### ScopeObject
 ```typescript
 interface ScopeObject {
