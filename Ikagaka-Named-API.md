@@ -23,15 +23,22 @@ Ikagaka Named API は WebBrowser を動作環境とすることで移植性を�
 | \c | Named#scope().blimp().clear():void |
 | \q[label, choiceId, ...] | Named#scope().blimp().choice( label: string, choiceId: string, args: string... ):void |
 
-# 
-
 
 # Ikagaka Named API 1.0 (Working Draft)
 
-TypeScriptの型定義記法を利用しています。
+Ikagaka Named API は以下のような API 利用を目指しています。
+
+```typescript
+var nmdmgr = new NamedManagrer();
+var shell = new Shell(balloonDir);
+var balloon = new Shell(shellDir);
+```
+
+API仕様の定義にはTypeScriptの型定義記法を利用しています。
 
 ## NamedManager
 
+NamedManager は、複数ゴーストの同時描画を管理する[コンポジット型ウィンドウマネージャ](http://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%B3%E3%83%9D%E3%82%B8%E3%83%83%E3%83%88%E5%9E%8B%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%89%E3%82%A6%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%A3)です。具体的には、ゴースト間の重なり処理をします。
 
 ```typescript
 declare class NamedManager {
