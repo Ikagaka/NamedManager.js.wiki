@@ -179,12 +179,18 @@ interface ScopeObject {
 
 Shellは各シェルライブラリが満たすべきAPI仕様です。
 このAPI仕様を満たしていればIkagaka Named APIのシェル描画エンジンとして動作させることができます。
+Shell描画エンジンに与えられる非同期処理の機会は load, unload 呼び出し時のみです。
+サーフェスチェンジは同期的に処理されることが要求されます。
 
 ```typescript
 declare class Shell {
   constructor( directory: { [filepath: string]: ArrayBuffer; } ): Shell;
   load(): Promise<Shell>;
+  // 与えられたファイルを利用してサーフェス描画の準備を行ってください。
+  // 非同期の読み込み処理等はこの機会に全て済ませるようにしてください。
+
   unload(): Promise<Shell>;
+
   attatchSurface( element: HTMLElement, scopeId: number, surfaceId: number|string ): SurfaceObject;
   // element には `div#namedMgr > div.named > div.scope > div.surface` が渡されます。
   // シェル描画エンジンはその中に canvas 要素や SVG 要素などを入れて利用してください。
@@ -198,11 +204,22 @@ declare class Shell {
 ```typescript
 interface SurfaceObject {
   talk(): void;
+  // talk アニメーション実行のタイミングです。
+
   yenE(): void;
+  // yen-e アニメーション実行のタイミングです。
+
   play( animationId: number, callback?: () => void ): void;
+  // animationId のアニメーションを再生してください。
+
   stop( animationId: number ): void;
+  // animationId のアニメーションを停止してください。
+
   bind( animationId: number ): void;
+  // animationId の着せ替えを着てください。
+
   unbind( animationId: number ): void;
+  // animationId の着せ替えを脱いでください。
 }
 ```
 
@@ -228,7 +245,7 @@ BalloonSurfaceでは長くSurfaceと紛らわしいのでblimpという名前に
 
 ```typescript
 interface BlimpObject {
-  talk(text: string): void;
+  talk( text: string ): void;
   br( ratio?: number ): void;
   clear(): void;
   choice( label: string, choiceId: string, ...args: string[] ): void;
