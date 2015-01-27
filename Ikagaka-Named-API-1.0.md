@@ -29,7 +29,7 @@ declare class NamedManager {
   destructor(): void;
   materialize( shell: Shell, balloon: Balloon ): number;
   vanish( namedId: number ): void;
-  named( namedId: number ): NamedObject;
+  named( namedId?: number ): NamedObject;
 }
 ```
 
@@ -44,7 +44,7 @@ interface NamedObject {
 }
 ```
 
-## Scope
+## ScopeObject
 ```typescript
 interface ScopeObject {
   surface( surfaceId?: number ): SurfaceObject;
@@ -81,3 +81,23 @@ interface BlimpObject {
   showWait(): void;
 }
 ```
+
+## Shell
+```typescript
+declare class Shell {
+  constructor( directory: { [filepath: string]: ArrayBuffer; } ): Shell;
+  load(): Promise<Shell>;
+  attatchSurface(canvas: HTMLCanvasElement, scopeId: number, surfaceId: number|string ): SurfaceObject;
+}
+```
+
+## Balloon
+```typescript
+declare class Balloon {
+  constructor( directory: { [filepath: string]: ArrayBuffer; } ): Balloon;
+  load(): Promise<Balloon>;
+  attatchBlimp(element: HTMLElement, scopeId: number, balloonSurfaceId: number ): BlimpObject;
+}
+```
+
+
