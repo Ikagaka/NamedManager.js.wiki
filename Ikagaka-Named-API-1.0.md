@@ -73,7 +73,7 @@ interface BlimpObject {
   choice( label: string, choiceId: string, ...args: string[] ): void;
   choiceBegin( choiceId: string, ...args: string[] ): void;
   choiceEnd(): void;
-  anchorBegin( anchorId: string, ... args: string[] ): void;
+  anchorBegin( anchorId: string, ...args: string[] ): void;
   anchorEnd(): void;
   location( x: number ): void;
   location( x: number, y: number ): void;
