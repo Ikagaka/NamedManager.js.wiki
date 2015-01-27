@@ -7,8 +7,15 @@ Ikagaka Named API は SakuraScript のうち、 シェル描画に関係する�
 Ikagaka Named API はベースウェアとシェル描画エンジンを分離し、疎結合にします。
 ベースウェアとシェル描画エンジンを分離するで、従来のPNGシェルだけでなく、SVG シェルや 3D シェル、ロボットシェル、合成音声バルーンなどを作りやすくなります。
 
-Ikagaka Named API は WebBrowser を動作環境とすることで移植性を高めています。Webブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)、[Apache Cordova](http://cordova.apache.org/)などを使うことにより、デスクトップ、タブレット、スマートフォンなどのあらゆるGUI環境で動作させることができます。
+Ikagaka Named API は WebBrowser を動作環境とすることで移植性を高めています。Webブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)、[Apache Cordova](http://cordova.apache.org/)などを使うことにより、デスクトップ、タブレット、スマートフォンなどのあらゆる GUI 環境で動作させることができます。
 
+# Ikagaka? Named?
+
+Ikagaka とは「伺か互換環境の WebBrowser 上での実装仕様のひとつ」または「 Ikagaka 仕様に基づいて実装されたソフトウェアのうち ikagaka.github.io で開発されているもの」です。
+
+Ikagaka Named API は、 Ikagaka 仕様のうち、シェルとバルーンの表示に関するAPIの仕様です。
+
+Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST in the SHELL」つまりGhostとShellを合わせたもの、現在ゴーストと呼ばれているもののことです。何故、シェル描画系 API の仕様に本来ゴーストそのものを指す Named という不適切な名前が使われているのかというと、[如何か開発の歴史的経緯](http://www5f.biglobe.ne.jp/~nobml/sakura/ikaga1.html)によります。より適切な名前を募集しています。
 
 # 主な Named API と SakuraScript の対応表
 
