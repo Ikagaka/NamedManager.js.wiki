@@ -90,13 +90,13 @@ declare class NamedManager {
   // body>div#namedMgr 要素を消します。
 
   materialize( shell: Shell, balloon: Balloon ): number;
-  // そのゴーストが利用する div#namedMgr>div.named 要素を作ります。
+  // そのゴーストが利用する `div#namedMgr > div.named` 要素を作ります。
   // ゴーストのウィンドウハンドルを返します。
 
   vanish( namedId: number ): void;
   // ウィンドウハンドルのゴーストを終了します。具体的には、Named API がそのゴーストの描画に利用していたメモリを解放します。
   // このタイミングで scopeAll().destructor() が呼ばれます。
-  // そのゴーストが利用していた div#namedMgr>div.named を消します。
+  // そのゴーストが利用していた `div#namedMgr > div.named` を消します。
 
   named( namedId: number ): NamedObject;
   // ウィンドウハンドルのゴーストを選択し、NamedObjectを返します。
@@ -184,7 +184,10 @@ Shellは各シェルライブラリが満たすべきAPI仕様です。
 declare class Shell {
   constructor( directory: { [filepath: string]: ArrayBuffer; } ): Shell;
   load(): Promise<Shell>;
-  attatchSurface(element: HTMLElement, scopeId: number, surfaceId: number|string ): SurfaceObject;
+  unload(): Promise<Shell>;
+  attatchSurface( element: HTMLElement, scopeId: number, surfaceId: number|string ): SurfaceObject;
+  // element には `div#namedMgr > div.named > div.scope > div.surface` が渡されます。シェル描画エンジンはその中に canvas 要素や SVG 要素などを入れて利用してください。
+
 }
 ```
 
@@ -209,7 +212,8 @@ Balloonクラスはバルーンシェルライブラリが満たすべきAPI仕�
 declare class Balloon {
   constructor( directory: { [filepath: string]: ArrayBuffer; } ): Balloon;
   load(): Promise<Balloon>;
-  attatchBlimp(element: HTMLElement, scopeId: number, balloonSurfaceId: number ): BlimpObject;
+  unload(): Promise<Balloon>;
+  attatchBlimp( element: HTMLElement, scopeId: number, balloonSurfaceId: number ): BlimpObject;
 }
 ```
 
