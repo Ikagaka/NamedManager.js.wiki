@@ -125,9 +125,11 @@ body
 interface NamedObject {
   load(): Promise<NamedObject>;
   // Shell と Balloon をロードします。
+  // Shell#load()とBalloon#load()はこのタイミングで呼ばれます。
 
   unload(): Promise<NamedObject>;
   // Shell と Balloon をアンロードします。
+  // Shell#unload()とBalloon#unload()はこのタイミングで呼ばれます。
 
   loaded: boolean;
   // ロード済みならば true 、そうでなければ false を返します。
