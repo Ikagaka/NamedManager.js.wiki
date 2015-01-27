@@ -58,6 +58,8 @@ Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST 
 
 # Ikagaka Named API 1.0 (Working Draft)
 
+2015-01-28 時点の仕様草案です。
+
 ※この仕様は策定中です。[Ikagaka Named API 1.0 (WD)議論スレッド](https://github.com/Ikagaka/Named.js/issues/14)も参照してください。ご意見お待ちしています。
 
 仕様の記述には[TypeScript](http://www.typescriptlang.org/)の型定義記法を利用しています。
