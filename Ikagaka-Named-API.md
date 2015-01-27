@@ -127,6 +127,8 @@ interface NamedObject {
   // スコープ番号の ScopeObject を返します。
   // 省略された場合、最後に呼び出されたスコープ番号の ScopeObject を返します。
   // 初期状態のスコープ番号は 0 です。
+  // まだ利用されていないスコープ番号の場合、`div#namedMgr > div.named > div.scope`を随時追加します。
+  // 追加されたスコープが利用するメモリは Named#vanish() されるまで解放されません。
   // ロード前に呼ばれた場合、例外を投げます。
 
   scopeAll(): ScopeObject;
