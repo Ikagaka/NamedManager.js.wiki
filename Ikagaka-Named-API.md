@@ -18,3 +18,51 @@ Ikagaka Named API はベースウェアとシェル描画エンジンを分離�
 | \n | Named#scope().blimp().br():void |
 | \c | Named#scope().blimp().clear():void |
 | \q[label, choiceId, ...] | Named#scope().blimp().choice( label: string, choiceId: string, args: string... ):void |
+
+
+# Ikagaka Named API 1.0 (Working Draft)
+
+## NamedObject
+```typescript
+interface NamedObject {
+  destructor(): void;
+  scope(scopeId?: number): ScopeObject;
+  openInputBox(id: string, placeHolder?: string): void;
+  openCommunicateBox(placeHolder?: string): void;
+}
+```
+
+## ScopeObject
+```typescript
+interface ScopeObject {
+  surface(surfaceId?: number): SurfaceObject;
+  blimp(blimpId?: number): BlimpObject;
+}
+```
+
+## SurfaceObject
+```typescript
+interface SurfaceObject {
+  destructor(): void;
+  render(): void;
+  talk(): void;
+  yenE(): void;
+  play(  animationId: number, callback?: () => void): void;
+  stop(  animationId: number): void;
+  bind(  animationId: number): void;
+  unbind(animationId: number): void;
+}
+```
+
+
+## BlimpObject
+```typescript
+interface BlimpObject {
+  talk: (text: string) => void;
+  clear: () => void;
+  br: () => void;
+  choice: (text: string, id: string) => void;
+  anchorBegin: (id: string) => void;
+  anchorEnd: () => void;
+}
+```
