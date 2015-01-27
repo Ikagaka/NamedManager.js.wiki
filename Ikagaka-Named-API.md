@@ -278,6 +278,8 @@ interface BlimpObject {
 
 # Ikagaka Named API 1.0 と SakuraScript の対応表
 
+一部
+
 | SakuraScript | Ikagaka Named API 1.0 |
 |----|----|
 | \p[] | Named#scope()
