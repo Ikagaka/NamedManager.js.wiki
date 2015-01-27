@@ -1,13 +1,13 @@
 # Ikagaka Named APIについて
 
-Ikagaka Named API は Web Browser JavaScript ([DOM level 4](http://www.w3.org/TR/dom/), [ES6](http://wiki.ecmascript.org/doku.php?id=harmony:specification_drafts) 相当) 環境で伺かのシェルを描画するための API です。
+Ikagaka Named API は WebBrowser JavaScript ([DOM level 4](http://www.w3.org/TR/dom/), [ES6](http://wiki.ecmascript.org/doku.php?id=harmony:specification_drafts) 相当) 環境で伺かのシェルを描画するための API です。
 
 Ikagaka Named API は SakuraScript のうち、 シェル描画に関係するものを取り出し API 化したものです。
 
 Ikagaka Named API はベースウェアとシェル描画エンジンを分離し、疎結合にします。
 ベースウェアとシェル描画エンジンを分離するで、従来のPNGシェルだけでなく、SVG シェルや 3D シェル、ロボットシェル、合成音声バルーンなどを作りやすくなります。
 
-Ikagaka Named API は Browser JavaScript を動作環境とすることで、移植性を高めています。Webブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)などを使うことにより、
+Ikagaka Named API は WebBrowser JavaScript を動作環境とすることで、移植性を高めています。Webブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)などを使うことにより、
 
 
 # 主な Named API と SakuraScript の対応表
