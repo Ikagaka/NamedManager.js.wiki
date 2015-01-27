@@ -80,24 +80,41 @@ NamedManager は、複数ゴーストの同時描画を管理する[コンポジ
 declare class NamedManager {
   constructor();
   // コンストラクタです。
-  // body>div#namedmgr 要素を作ります。
+  // body>div#namedMgr 要素を作ります。
 
   destructor(): void;
   // デストラクタです。
-  // body>div#namedmgr 要素を消します。
+  // body>div#namedMgr 要素を消します。
 
   materialize( shell: Shell, balloon: Balloon ): number;
-  // そのゴーストが利用する div#Ikagaka>div.named 要素を作ります。
+  // そのゴーストが利用する div#namedMgr>div.named 要素を作ります。
   // ゴーストのウィンドウハンドルを返します。
 
   vanish( namedId: number ): void;
   // ウィンドウハンドルのゴーストを終了します。具体的には、Named API がそのゴーストの描画に利用していたメモリを解放します。
   // このタイミングで scopeAll().destructor() が呼ばれます。
-  // そのゴーストが利用していた div#Ikagaka>div.named を消します。
+  // そのゴーストが利用していた div#namedMgr>div.named を消します。
 
   named( namedId: number ): NamedObject;
   // ウィンドウハンドルのゴーストを選択し、NamedObjectを返します。
 }
+```
+
+NamedManager は body 要素の最後の子要素として以下のような DOM を構築します。
+```jade
+body
+  div#namedMgr
+    style(scoped)
+    div.named
+      div.scope
+        div.surface
+          ...
+        div.blimp
+          ...
+      div.scope
+      ...
+    div.named
+    ...
 ```
 
 ### NamedObject
