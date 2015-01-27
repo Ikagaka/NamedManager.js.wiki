@@ -9,33 +9,7 @@ Ikagaka Named API はベースウェアとシェル描画エンジンを分離�
 
 Ikagaka Named API は WebBrowser を動作環境とすることで移植性を高めています。Webブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)、[Apache Cordova](http://cordova.apache.org/)などを使うことにより、デスクトップ、タブレット、スマートフォンなどのあらゆる GUI 環境で動作させることができます。
 
-# Ikagaka? Named?
-
-Ikagaka とは「伺か互換環境の WebBrowser 上での実装仕様のひとつ」または「 Ikagaka 仕様に基づいて実装されたソフトウェアのうち ikagaka.github.io で開発されているもの」です。
-
-Ikagaka Named API は、 Ikagaka 仕様のうち、シェルとバルーンの表示に関するAPIの仕様です。
-
-Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST in the SHELL」つまりGhostとShellを合わせたもの、現在ゴーストと呼ばれているもののことです。何故、シェル描画系 API の仕様に本来ゴーストそのものを指す Named という不適切な名前が使われているのかというと、[如何か開発の歴史的経緯](http://www5f.biglobe.ne.jp/~nobml/sakura/ikaga1.html)によります。より適切な名前を募集しています。
-
-# 主な Named API と SakuraScript の対応表
-
-| SakuraScript | Named API |
-|----|----|
-| \p[] | Named#scope(0):ScopeObject |
-| \s[] | Named#scope().surface( surfaceId: number|string ):SurfaceObject |
-| \i[] | Named#scope().surface().play( animationId: number ): void |
-| \b[] | Named#scope().blimp( blimpId?: number ):BlimpObject |
-| talk | Named#scope().blimp().talk( talk: string ):void |
-| \n | Named#scope().blimp().br():void |
-| \c | Named#scope().blimp().clear():void |
-| \q[label, choiceId, ...] | Named#scope().blimp().choice( label: string, choiceId: string, args: string... ):void |
-
-
-# Ikagaka Named API 1.0 (Working Draft)
-
-※この仕様は策定中です。[Ikagaka Named API 1.0 (WD)議論スレッド](https://github.com/Ikagaka/Named.js/issues/14)も参照してください。ご意見お待ちしています。
-
-Ikagaka Named API は以下のように利用できる API を目指しています。
+Ikagaka Named API は以下のように利用できる API を実現します。
 
 ```typescript
 var nmdmgr = new NamedManagrer();
@@ -69,6 +43,32 @@ nmdmgr.named(hwnd).load()
 .then(wait(80, (named)=> named.scope().blimp().talk("!") ))
 .then(wait(0, (named)=> named.scopeAll().surface().yenE() ));
 ```
+
+# Ikagaka? Named?
+
+Ikagaka とは「伺か互換環境の WebBrowser 上での実装仕様のひとつ」または「 Ikagaka 仕様に基づいて実装されたソフトウェアのうち ikagaka.github.io で開発されているもの」です。
+
+Ikagaka Named API は、 Ikagaka 仕様のうち、シェルとバルーンの表示に関するAPIの仕様です。
+
+Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST in the SHELL」つまりGhostとShellを合わせたもの、現在ゴーストと呼ばれているもののことです。何故、シェル描画系 API の仕様に本来ゴーストそのものを指す Named という不適切な名前が使われているのかというと、[如何か開発の歴史的経緯](http://www5f.biglobe.ne.jp/~nobml/sakura/ikaga1.html)によります。より適切な名前を募集しています。
+
+# 主な Named API と SakuraScript の対応表
+
+| SakuraScript | Named API |
+|----|----|
+| \p[] | Named#scope(0):ScopeObject |
+| \s[] | Named#scope().surface( surfaceId: number|string ):SurfaceObject |
+| \i[] | Named#scope().surface().play( animationId: number ): void |
+| \b[] | Named#scope().blimp( blimpId?: number ):BlimpObject |
+| talk | Named#scope().blimp().talk( talk: string ):void |
+| \n | Named#scope().blimp().br():void |
+| \c | Named#scope().blimp().clear():void |
+| \q[label, choiceId, ...] | Named#scope().blimp().choice( label: string, choiceId: string, args: string... ):void |
+
+
+# Ikagaka Named API 1.0 (Working Draft)
+
+※この仕様は策定中です。[Ikagaka Named API 1.0 (WD)議論スレッド](https://github.com/Ikagaka/Named.js/issues/14)も参照してください。ご意見お待ちしています。
 
 仕様の記述にはTypeScriptの型定義記法を利用しています。
 
