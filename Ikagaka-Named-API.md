@@ -186,8 +186,11 @@ declare class Shell {
   load(): Promise<Shell>;
   unload(): Promise<Shell>;
   attatchSurface( element: HTMLElement, scopeId: number, surfaceId: number|string ): SurfaceObject;
-  // element には `div#namedMgr > div.named > div.scope > div.surface` が渡されます。シェル描画エンジンはその中に canvas 要素や SVG 要素などを入れて利用してください。
-
+  // element には `div#namedMgr > div.named > div.scope > div.surface` が渡されます。
+  // シェル描画エンジンはその中に canvas 要素や SVG 要素などを入れて利用してください。
+  // scopeId はそのサーフェスが描画されるスコープIDです。サーフェスエイリアスを使うときなどに利用してください。
+  // surfaceId の型が number なら、そのサーフェスIDのサーフェスを描画してください。
+  // surfaceId の型が string なら、それはサーフェスエイリアスです。エイリアスが指定するサーフェスを選択して描画してください。
 }
 ```
 
