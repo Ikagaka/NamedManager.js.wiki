@@ -31,10 +31,37 @@ Ikagaka Named API は以下のような API 利用を目指しています。
 ```typescript
 var nmdmgr = new NamedManagrer();
 var shell = new Shell(balloonDir);
-var balloon = new Shell(shellDir);
+var balloon = new Balloon(shellDir);
+var hwnd = nmdmgr.materialize(shell, balloon);
+var wait = (ms, fn)=> (named)=>
+  new Promise((resolve)=>
+    setTimeout(()=>{
+      fn(named);
+      resolve(named);
+    }, ms)
+  );
+
+nmdmgr.named(hwnd).load()
+.then(wait(0, (named)=> named.scope(0) ))
+.then(wait(0, (named)=> named.scope().surface(0) ))
+.then(wait(0, (named)=> named.scope().blimp(0) ))
+.then(wait(0, (named)=> named.scope().blimp().talk("H") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("e") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("l") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("l") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("o") ))
+.then(wait(80, (named)=> named.scope().blimp().talk(",") ))
+.then(wait(80, (named)=> named.scope().blimp().talk(" ") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("W") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("o") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("r") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("l") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("d") ))
+.then(wait(80, (named)=> named.scope().blimp().talk("!") ))
+.then(wait(0, (named)=> named.scope().surface().yenE("!") ));
 ```
 
-API仕様の定義にはTypeScriptの型定義記法を利用しています。
+仕様の記述にはTypeScriptの型定義記法を利用しています。
 
 ## NamedManager
 
@@ -46,7 +73,7 @@ declare class NamedManager {
   destructor(): void;
   materialize( shell: Shell, balloon: Balloon ): number;
   vanish( namedId: number ): void;
-  named( namedId?: number ): NamedObject;
+  named( namedId: number ): NamedObject;
 }
 ```
 
