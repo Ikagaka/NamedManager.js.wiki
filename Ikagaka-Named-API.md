@@ -33,7 +33,9 @@ Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST 
 
 # Ikagaka Named API 1.0 (Working Draft)
 
-Ikagaka Named API は以下のような API 利用を目指しています。
+※この仕様は策定中です。[Ikagaka Named API 1.0 (WD)議論スレッド](https://github.com/Ikagaka/Named.js/issues/14)も参照してください。ご意見お待ちしています。
+
+Ikagaka Named API は以下のように利用できる API を目指しています。
 
 ```typescript
 var nmdmgr = new NamedManagrer();
@@ -77,10 +79,24 @@ NamedManager は、複数ゴーストの同時描画を管理する[コンポジ
 ```typescript
 declare class NamedManager {
   constructor();
+  // コンストラクタです。
+  // body>div#namedmgr 要素を作ります。
+
   destructor(): void;
+  // デストラクタです。
+  // body>div#namedmgr 要素を消します。
+
   materialize( shell: Shell, balloon: Balloon ): number;
+  // そのゴーストが利用する div#Ikagaka>div.named 要素を作ります。
+  // ゴーストのウィンドウハンドルを返します
+。
   vanish( namedId: number ): void;
+  // ウィンドウハンドルのゴーストを終了します。具体的には、Named API がそのゴーストの描画に利用していたメモリを解放します。
+  // このタイミングで scopeAll().destructor() が呼ばれます。
+  // そのゴーストが利用していた div#Ikagaka>div.named を消します。
+
   named( namedId: number ): NamedObject;
+  // ウィンドウハンドルのゴーストを選択し、NamedObjectを返します。
 }
 ```
 
