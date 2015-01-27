@@ -53,7 +53,7 @@ Ikagaka とは「伺か互換環境の WebBrowser 上での実装仕様のひと
 
 Ikagaka Named API は、 Ikagaka 仕様のうち、シェルとバルーンの表示に関するAPIの仕様です。
 
-Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST in the SHELL」つまりGhostとShellを合わせたもの、現在ゴーストと呼ばれているもののことです。何故、シェル描画系 API の仕様に本来ゴーストそのものを指す Named という不適切な名前が使われているのかというと、[如何か開発の歴史的経緯](http://www5f.biglobe.ne.jp/~nobml/sakura/ikaga1.html)によります。より適切な名前を募集しています。
+Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST in the SHELL」つまりGhostとShellを合わせた、現在ゴーストと呼ばれている概念のことです。本来ゴーストそのものを指す Named という名前はシェル描画系 API の名前としては不適切ですが、この名前は[如何か開発の歴史的経緯](http://www5f.biglobe.ne.jp/~nobml/sakura/ikaga1.html)に基づきます。より適切な名前がありましたら、下記の議論スレッドに提案してください。
 
 # 主な Named API と SakuraScript の対応表
 
@@ -66,7 +66,7 @@ Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST 
 | talk | Named#scope().blimp().talk( talk: string ):void |
 | \n | Named#scope().blimp().br():void |
 | \c | Named#scope().blimp().clear():void |
-| \q[label, choiceId, ...] | Named#scope().blimp().choice( label: string, choiceId: string, args: string... ):void |
+| \q[label, choiceId, ...] | Named#scope().blimp().choice( label, choiceId, ... ):void |
 
 
 # Ikagaka Named API 1.0 (Working Draft)
