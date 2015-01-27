@@ -121,11 +121,36 @@ body
 ```typescript
 interface NamedObject {
   load(): Promise<NamedObject>;
-  destructor(): void;
+  // Shell と Balloon をロードします。
+
+  unload(): Promise<NamedObject>;
+  // Shell と Balloon をアンロードします。
+
+  loaded: boolean;
+  // ロード済みならば true 、そうでなければ false を返します。
+
   scope( scopeId?: number ): ScopeObject;
+  // スコープ番号の ScopeObject を返します。
+  // 省略された場合、最後に呼び出されたスコープ番号の ScopeObject を返します。
+  // 初期状態のスコープ番号は 0 です。
+  // ロード前に呼ばれた場合、例外を返します。
+
   scopeAll(): ScopeObject;
+  // 現在利用されているすべてのスコープに対して有効な ScopeObject を返します。
+
   openInputBox( inputId: string, placeHolder?: string ): void;
+  // 入力Boxを開きます。
+
   openCommunicateBox( placeHolder?: string ): void;
+  // コミュニケートBoxを開きます。
+
+  on( eventType: string, callback: (eventObject: Object)=> void ): void
+  // そのゴーストのサーフェスイベント（触り反応）やバルーンイベント(選択肢クリック)、入力Boxイベントのイベントハンドラを登録します。
+  // eventType と対応する eventObject は下記の表を参照してください。
+
+  off( eventType: string, callback?: (eventObject: Object)=> void ): void;
+  // イベントハンドラを登録抹消します。
+  // callbackを指定しなかった場合、そのイベントのすべてのイベントハンドラを登録抹消します。
 }
 ```
 
