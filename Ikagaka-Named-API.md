@@ -9,7 +9,7 @@ Ikagaka Named API はベースウェアとシェル描画エンジンを分離�
 
 Ikagaka Named API は WebBrowser を動作環境とすることで移植性を高めています。Webブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)、[Apache Cordova](http://cordova.apache.org/)などを使うことにより、デスクトップ、タブレット、スマートフォンなどのあらゆる GUI 環境で動作させることができます。
 
-Ikagaka Named API は以下のように利用できる API を実現します。
+## Ikagaka Named API の使用例
 
 ```typescript
 var nmdmgr = new NamedManagrer();
