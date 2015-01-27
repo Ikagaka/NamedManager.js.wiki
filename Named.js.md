@@ -27,6 +27,16 @@ Named.jsはSakuraScriptのうちDOMへのキャラクターの描画に関する
 <script src="./Named.js"></script>
 <script src="./NamedManager.js"></script>
 ```
+
+## Named.js と Ikagaka Named API
+
+実験的な実装であるこの Named.js の標準化が2015年1月現在進められています。
+
+[Ikagaka Named API 1.0 (Working Draft)](https://github.com/Ikagaka/Named.js/wiki/Ikagaka-Named-API#ikagaka-named-api-10-working-draft)
+
+今後、 Named.js は Ikagaka Named API 1.0 仕様に基づき実装されていく予定です。
+
+
 ## NamedManager.js と Named.js
 
 Namedクラスはゴースト１体分のDOMを構築し、重なりなどの管理します。しかしながら、Namedクラスだけではゴーストの複数起動ときにゴースト間での重なり管理ができませんでした。
