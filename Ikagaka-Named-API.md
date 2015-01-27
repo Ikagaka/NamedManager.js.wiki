@@ -207,6 +207,11 @@ declare class Shell {
   unload(): Promise<Shell>;
   // アンロード処理を行ってください。具体的には、メモリの解放などです。
 
+  on( eventType: string, callback: (eventObject: Object)=> void ): void;
+  off( eventType: string, callback?: (eventObject: Object)=> void ): void;
+  // Named APIから呼ばれる、マウスイベントなどのハンドラを登録します。
+  // 上記の eventType、eventObject 対応表に従ってください。
+
   attatchSurface( element: HTMLElement, scopeId: number, surfaceId: number|string ): SurfaceObject;
   // element には `div#namedMgr > div.named > div.scope > div.surface` が渡されます。
   // シェル描画エンジンはその中に canvas 要素や SVG 要素などを入れて利用してください。
@@ -249,6 +254,8 @@ declare class Balloon {
   constructor( directory: { [filepath: string]: ArrayBuffer; } ): Balloon;
   load(): Promise<Balloon>;
   unload(): Promise<Balloon>;
+  on( eventType: string, callback: (eventObject: Object)=> void ): void;
+  off( eventType: string, callback?: (eventObject: Object)=> void ): void;
   attatchBlimp( element: HTMLElement, scopeId: number, balloonSurfaceId: number ): BlimpObject;
 }
 ```
