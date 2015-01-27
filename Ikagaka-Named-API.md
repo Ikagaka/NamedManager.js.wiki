@@ -88,8 +88,8 @@ declare class NamedManager {
 
   materialize( shell: Shell, balloon: Balloon ): number;
   // そのゴーストが利用する div#Ikagaka>div.named 要素を作ります。
-  // ゴーストのウィンドウハンドルを返します
-。
+  // ゴーストのウィンドウハンドルを返します。
+
   vanish( namedId: number ): void;
   // ウィンドウハンドルのゴーストを終了します。具体的には、Named API がそのゴーストの描画に利用していたメモリを解放します。
   // このタイミングで scopeAll().destructor() が呼ばれます。
