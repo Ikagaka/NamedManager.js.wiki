@@ -133,7 +133,7 @@ interface NamedObject {
   // スコープ番号の ScopeObject を返します。
   // 省略された場合、最後に呼び出されたスコープ番号の ScopeObject を返します。
   // 初期状態のスコープ番号は 0 です。
-  // ロード前に呼ばれた場合、例外を返します。
+  // ロード前に呼ばれた場合、例外を投げます。
 
   scopeAll(): ScopeObject;
   // 現在利用されているすべてのスコープに対して有効な ScopeObject を返します。
@@ -144,7 +144,7 @@ interface NamedObject {
   openCommunicateBox( placeHolder?: string ): void;
   // コミュニケートBoxを開きます。
 
-  on( eventType: string, callback: (eventObject: Object)=> void ): void
+  on( eventType: string, callback: (eventObject: Object)=> void ): void;
   // そのゴーストのサーフェスイベント（触り反応）やバルーンイベント(選択肢クリック)、入力Boxイベントのイベントハンドラを登録します。
   // eventType と対応する eventObject は下記の表を参照してください。
 
@@ -158,7 +158,17 @@ interface NamedObject {
 ```typescript
 interface ScopeObject {
   surface( surfaceId?: number ): SurfaceObject;
+  // サーフェス番号の SurfaceObject を返します。
+  // 省略された場合、最後に呼び出されたサーフェス番号の SurfaceObject を返します。
+  // 初期状態のサーフェス番号は -1 です。
+  // もしサーフェス番号が変わった場合、Shell#attatchSurface() を呼び出してシェル描画エンジンにサーフェスチェンジを促します。
+
   blimp( balloonSurfaceId?: number ): BlimpObject;
+  // サーフェス番号の BlimpObject を返します。
+  // 省略された場合、最後に呼び出されたサーフェス番号の BlimpObject を返します。
+  // 初期状態のサーフェス番号は -1 です。
+  // もしサーフェス番号が変わった場合、Balloon#attatchBlimp() を呼び出してバルーン描画エンジンにバルーンサーフェスチェンジを促します。
+
 }
 ```
 
