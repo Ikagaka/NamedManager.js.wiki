@@ -1,6 +1,6 @@
 # Ikagaka Named APIについて
 
-Ikagaka Named API は WebBrowser ([DOM level 4](http://www.w3.org/TR/dom/), [ES6](http://wiki.ecmascript.org/doku.php?id=harmony:specification_drafts) 相当) 環境で伺かのシェルを描画するための API です。
+Ikagaka Named API は WebBrowser ([HTML5](http://www.w3.org/TR/html5/), [DOM level 4](http://www.w3.org/TR/dom/), [ES6](http://wiki.ecmascript.org/doku.php?id=harmony:specification_drafts) 相当) 環境で伺かのシェルを描画するための API です。
 
 Ikagaka Named API は SakuraScript のうち、 シェル描画に関係するものを取り出し API 化したものです。
 
