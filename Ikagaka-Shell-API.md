@@ -9,15 +9,15 @@ Ikagaka Shell API はベースウェアとシェル描画エンジンを分離�
 Ikagaka Shell API は Web ブラウザ ([HTML5](http://www.w3.org/TR/html5/), [DOM level 4](http://www.w3.org/TR/dom/), [ES6](http://wiki.ecmascript.org/doku.php?id=harmony:specification_drafts) 相当) 環境で伺かのシェルを描画するための API です。
 
 Ikagaka Shell API は Web ブラウザを動作環境とすることで移植性を高めています。
-Web ブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)、[Apache Cordova](http://cordova.apache.org/)などを使うことにより、デスクトップ、タブレット、スマートフォンなどのあらゆる GUI 環境で動作させることができます。
+Web ブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[electron](https://github.com/atom/electron)、[Apache Cordova](http://cordova.apache.org/)などを使うことにより、デスクトップ、タブレット、スマートフォンなどのあらゆる GUI 環境で動作させることができます。
 
 
 ## Ikagaka Shell API の使用例
 
 ```typescript
 var nmdmgr = new Ikagaka.Shell.NamedManagrer();
-var shell = new Ikagaka.Shell.Shell(balloonDir);
-var balloon = new Ikagaka.Shell.Balloon(shellDir);
+var shell = new Ikagaka.Shell.Shell(shellDir);
+var balloon = new Ikagaka.Shell.Balloon(balloonDir);
 
 var hwnd = nmdmgr.materialize(shell, balloon);
 var wait = (ms, fn)=> (named)=>
