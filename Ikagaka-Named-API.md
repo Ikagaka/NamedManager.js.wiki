@@ -1,22 +1,23 @@
-# Ikagaka Named APIについて
+# Ikagaka Shell APIについて
 
-Ikagaka Named API は WebBrowser ([HTML5](http://www.w3.org/TR/html5/), [DOM level 4](http://www.w3.org/TR/dom/), [ES6](http://wiki.ecmascript.org/doku.php?id=harmony:specification_drafts) 相当) 環境で伺かのシェルを描画するための API です。
+Ikagaka Shell API は SakuraScript のうち、 シェル描画に関係するものを取り出し API 化したものです。
 
-Ikagaka Named API は SakuraScript のうち、 シェル描画に関係するものを取り出し API 化したものです。
+Ikagaka Shell API はベースウェアとシェル描画エンジンを分離し、疎結合にします。
+これにより、 Shell 描画エンジンだけを抜き出して、シェル作成用の Web アプリが作れるようになります。
+従来の PNG を利用したシェルだけでなく、SVG シェルや 3D シェル、物理ロボットシェル、合成音声バルーンなどへの拡張が考えられるようになります。
 
-Ikagaka Named API はベースウェアとシェル描画エンジンを分離し、疎結合にします。
-これにより、従来のPNGシェルだけでなく、SVG シェルや 3D シェル、ロボットシェル、合成音声バルーンなどが作りやすくなります。
+Ikagaka Shell API は Web ブラウザ ([HTML5](http://www.w3.org/TR/html5/), [DOM level 4](http://www.w3.org/TR/dom/), [ES6](http://wiki.ecmascript.org/doku.php?id=harmony:specification_drafts) 相当) 環境で伺かのシェルを描画するための API です。
 
-Ikagaka Named API は WebBrowser を動作環境とすることで移植性を高めています。Webブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)、[Apache Cordova](http://cordova.apache.org/)などを使うことにより、デスクトップ、タブレット、スマートフォンなどのあらゆる GUI 環境で動作させることができます。
+Ikagaka Shell API は Web ブラウザを動作環境とすることで移植性を高めています。
+Web ブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[atom-shell](https://github.com/atom/atom-shell)、[Apache Cordova](http://cordova.apache.org/)などを使うことにより、デスクトップ、タブレット、スマートフォンなどのあらゆる GUI 環境で動作させることができます。
 
-## Ikagaka Named API の使用例
+
+## Ikagaka Shell API の使用例
 
 ```typescript
-var nmdmgr = new NamedManagrer();
-var shell = new Shell(balloonDir);
-var balloon = new Balloon(shellDir);
-// Ikagaka Named API 仕様を満たした Shell と Balloon 描画エンジンを利用します。
-// 一般的には、伺か互換仕様の PNG サーフェスを利用した描画エンジンが利用されます。
+var nmdmgr = new Ikagaka.Shell.NamedManagrer();
+var shell = new Ikagaka.Shell.Shell(balloonDir);
+var balloon = new Ikagaka.Shell.Balloon(shellDir);
 
 var hwnd = nmdmgr.materialize(shell, balloon);
 var wait = (ms, fn)=> (named)=>
@@ -47,33 +48,28 @@ nmdmgr.named(hwnd).load()
 .then(wait(0, (named)=> named.scopeAll().surface().yenE() ));
 ```
 
-## Ikagaka? Named?
 
-Ikagaka とは「伺か互換環境の WebBrowser 上での実装仕様のひとつ」または「 Ikagaka 仕様に基づいて実装されたソフトウェアのうち ikagaka.github.io で開発されているもの」です。
+## Ikagaka って？
 
-Ikagaka Named API は、 Ikagaka 仕様のうち、シェルとバルーンの表示に関するAPIの仕様です。
+Ikagaka と「伺か互換環境の Web ブラウザ上での実装」です。
+Ikagaka は Ikagaka API 仕様に基づいて作られています。
 
-Namedとは、[NAMED](http://dic.sstp.jp/dr.cgi?key=162)のことで、「GHOST in the SHELL」つまりGhostとShellを合わせた、現在ゴーストと呼ばれている概念のことです。本来ゴーストそのものを指す Named という名前はシェル描画系 API の名前としては不適切ですが、この名前は[如何か開発の歴史的経緯](http://www5f.biglobe.ne.jp/~nobml/sakura/ikaga1.html)に基づきます。より適切な名前がありましたら、下記の議論スレッドに提案してください。
-
-
-## Named.js と Ikagaka Named API
-
-Webゴースト描画系の実験的な実装である [Named.js](https://github.com/Ikagaka/Named.js/wiki/Named.js) を標準化したのがこの Ikagaka Named API です。
-
-今後、 Named.js は Ikagaka Named API 1.0 仕様に基づき実装されていく予定です。
+Ikagaka API は「伺か互換環境を Web ブラウザ上で動かすための設計図」です。
+Ikagaka Shell API は、 Ikagaka API のうち、シェルとバルーンの表示に関する API の設計図です。
 
 
-# Ikagaka Named API 1.0 (Working Draft)
+# Ikagaka Shell API 1.0 (Working Draft)
 
-2015-01-28 時点の仕様草案です。
+2015-04-27 時点の仕様草案です。
 
-※この仕様は策定中です。[Ikagaka Named API 1.0 (WD)議論スレッド](https://github.com/Ikagaka/Named.js/issues/14)も参照してください。質問、提案、ご意見お待ちしています。
+※この仕様は策定中です。[Ikagaka Shell API 1.0 (WD)議論スレッド](https://github.com/Ikagaka/Named.js/issues/14)も参照してください。質問、提案、ご意見お待ちしています。
 
-仕様の記述には[TypeScript](http://www.typescriptlang.org/)の型定義記法を利用しています。
+仕様の記述には[TypeScript](http://www.typescriptlang.org/)の型定義記法と[Jade](http://jade-lang.com/)を利用しています。
 
-## NamedManager
+## Ikagaka.Shell.NamedManager
 
-NamedManager は、複数ゴーストの同時描画を管理する[コンポジット型ウィンドウマネージャ](http://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%B3%E3%83%9D%E3%82%B8%E3%83%83%E3%83%88%E5%9E%8B%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%89%E3%82%A6%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%A3)です。具体的には、ゴースト間の重なり処理をします。
+NamedManager クラスは、複数ゴーストの同時描画を管理する[コンポジット型ウィンドウマネージャ](http://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%B3%E3%83%9D%E3%82%B8%E3%83%83%E3%83%88%E5%9E%8B%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%89%E3%82%A6%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%A3)です。
+具体的にはゴースト間の重なり処理をします。
 
 ```typescript
 declare class NamedManager {
@@ -190,9 +186,9 @@ interface ScopeObject {
 }
 ```
 
-## Shell
+## Ikagaka.Shell.Shell
 
-Shellは各シェルライブラリが満たすべきAPI仕様です。
+Shell クラスは各シェルライブラリが満たすべきAPI仕様です。
 このAPI仕様を満たしていればIkagaka Named APIのシェル描画エンジンとして動作させることができます。
 Shell描画エンジンに与えられる非同期処理の機会は load, unload 呼び出し時のみです。
 サーフェスチェンジは同期的に処理されることが要求されます。
@@ -244,7 +240,7 @@ interface SurfaceObject {
 }
 ```
 
-## Balloon
+## Ikagaka.Shell.Balloon
 
 Balloonクラスはバルーンシェルライブラリが満たすべきAPI仕様です。
 このAPI仕様を満たしていればIkagaka Named APIのシェル描画エンジンとして動作させることができます。
@@ -283,7 +279,7 @@ interface BlimpObject {
 ```
 
 
-# Ikagaka Named API 1.0 と SakuraScript の対応表
+# Ikagaka Shell API 1.0 と SakuraScript の対応表
 
 一部
 
