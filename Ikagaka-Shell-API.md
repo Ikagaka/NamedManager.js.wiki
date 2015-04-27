@@ -15,7 +15,7 @@ Web ブラウザだけでなく、[nw.js](https://github.com/nwjs/nw.js)や[elec
 ## Ikagaka Shell API の使用例
 
 ```typescript
-var nmdmgr = new Ikagaka.Shell.NamedManagrer();
+var nmdmgr = new Ikagaka.Shell.NamedManager();
 var shell = new Ikagaka.Shell.Shell(shellDir);
 var balloon = new Ikagaka.Shell.Balloon(balloonDir);
 
