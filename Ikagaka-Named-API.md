@@ -1,0 +1,1 @@
+[move](https://github.com/Ikagaka/Named.js/wiki/Ikagaka-Shell-API)
